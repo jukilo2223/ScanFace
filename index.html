@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ScanFace FICCT · Seguridad digital</title>
+    <meta
+      name="description"
+      content="Educación sobre criptoactivos y riesgos de fraude digital. Verificador de QR, test de estafas y simulación de control antilavado. FICCT-UAGRM."
+    />
+    <meta name="theme-color" content="#081426" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta property="og:title" content="ScanFace FICCT" />
+    <meta property="og:description" content="Tu escudo frente al fraude digital. Educación y simulaciones locales para estudiantes." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_BO" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script src="assets/js/risk-engine.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
+  </head>
+  <body>
+    <noscript
+      ><div class="notice warning">
+        ScanFace necesita JavaScript para funcionar. Todo se procesa en tu dispositivo; no se envía ningún dato.
+      </div></noscript
+    >
+    <!-- Página estática: sin almacenamiento, analítica ni conexión a bancos. -->
+    <a href="#contenido" class="skip">Saltar al contenido</a>
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-shield" viewBox="0 0 24 24">
+          <path d="M12 3 3.5 6v6c0 5 8.5 9 8.5 9s8.5-4 8.5-9V6L12 3Z" />
+          <path d="m8 12 3 3 5-6" />
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+          <path d="m3 10 9-7 9 7v10H3Z" />
+          <path d="M9 20v-7h6v7" />
+        </symbol>
+        <symbol id="i-qr" viewBox="0 0 24 24">
+          <path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h3v3h3v3h-6v-3M12 3v3M3 12h6M12 9v6M18 12h3M12 21v-3" />
+        </symbol>
+        <symbol id="i-quiz" viewBox="0 0 24 24">
+          <path d="M8 4H5v17h14V4h-3M8 2h8v5H8Z" />
+          <path d="M10 11a2 2 0 1 1 3 1.7c-1 .4-1 1-1 1.3M12 17h.01" />
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+          <path d="m12 3 10 18H2Z" />
+          <path d="M12 9v5M12 17h.01" />
+        </symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M7 15l4-5 4 3 6-8" /></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1v15" />
+          <path d="M5 8h3M16 8h3M5 12h3M16 12h3" />
+        </symbol>
+        <symbol id="i-help" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4M12 17h.01" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24">
+          <rect x="5" y="10" width="14" height="11" rx="2" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5" /></symbol>
+        <symbol id="i-camera" viewBox="0 0 24 24">
+          <path d="M3 7h4l2-3h6l2 3h4v14H3Z" />
+          <circle cx="12" cy="13" r="4" />
+        </symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+        <symbol id="i-pyramid" viewBox="0 0 24 24"><path d="m12 3 10 18H2Zm0 0v18M6 14h12" /></symbol>
+        <symbol id="i-hook" viewBox="0 0 24 24"><path d="M15 3v11a5 5 0 0 1-10 0v-4l4 4M12 3h6M15 6h3" /></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24">
+          <circle cx="12" cy="7" r="4" />
+          <path d="M4 21v-3c0-5 16-5 16 0v3M18 6h4M20 4v4" />
+        </symbol>
+        <symbol id="i-exchange" viewBox="0 0 24 24"><path d="M3 7h18m-4-4 4 4-4 4M21 17H3m4-4-4 4 4 4" /></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7Z" /></symbol>
+      </defs>
+    </svg>
+    <div class="mobile-overlay" id="overlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#inicio"
+        ><svg class="icon brand-mark"><use href="#i-shield" /></svg>
+        <div>
+          <div class="brand-name">ScanFace</div>
+          <div class="brand-sub">FICCT · UAGRM</div>
+        </div></a
+      >
+      <div class="nav-caption">Tu seguridad digital</div>
+      <nav class="nav" aria-label="Módulos principales">
+        <a href="#inicio" class="active"
+          ><svg class="icon"><use href="#i-home" /></svg>Inicio</a
+        >
+        <a href="#qr"
+          ><svg class="icon"><use href="#i-qr" /></svg>Verificador de QR</a
+        >
+        <a href="#test"
+          ><svg class="icon"><use href="#i-quiz" /></svg>Detecta la estafa</a
+        >
+        <a href="#fraudes"
+          ><svg class="icon"><use href="#i-alert" /></svg>Tipos de fraude</a
+        >
+        <div class="nav-separator"></div>
+        <a href="#aml"
+          ><svg class="icon"><use href="#i-chart" /></svg>Control antilavado <span class="risk low">SIM</span></a
+        >
+        <div class="nav-separator"></div>
+        <a href="#guia"
+          ><svg class="icon"><use href="#i-book" /></svg>Guía de seguridad</a
+        >
+        <a href="#victima"
+          ><svg class="icon"><use href="#i-help" /></svg>¿Fuiste víctima?</a
+        >
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-label"><span class="dot"></span>Todo se procesa en tu dispositivo</div>
+        <p><strong>PROYECTO ACADÉMICO</strong><br />Ecuaciones Diferenciales<br />FICCT · UAGRM, Bolivia</p>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb">
+          <button class="btn btn-outline icon-btn menu-toggle" id="menu" aria-label="Abrir navegación" aria-expanded="false">
+            <svg class="icon"><use href="#i-menu" /></svg></button
+          ><span>ScanFace</span><span>/</span><strong id="breadcrumb">Inicio</strong>
+        </div>
+        <div class="top-actions">
+          <svg class="icon" role="img" aria-label="Procesamiento local"><use href="#i-lock" /></svg
+          ><span class="avatar" title="FICCT-UAGRM">F</span>
+        </div>
+      </header>
+      <main class="main" id="contenido" tabindex="-1">
+        <div class="privacy-banner">
+          <svg class="icon"><use href="#i-shield" /></svg
+          ><span><strong>Tu información, siempre contigo.</strong> Nunca ingreses claves, frases semilla ni números de cuenta reales.</span
+          ><span class="private"
+            ><svg class="icon"><use href="#i-lock" /></svg>Sin datos personales</span
+          >
+        </div>
+        <section id="inicio" class="page" aria-labelledby="title-inicio">
+          <div class="page-heading">
+            <div class="eyebrow">Aprende. Verifica. Protégete.</div>
+            <h1 id="title-inicio">Tu escudo frente al fraude digital.</h1>
+            <p class="intro">
+              Las buenas decisiones empiezan con información. Reconoce las señales de alerta<br class="desktop-break" />
+              y protege tu dinero antes de dar el siguiente paso.
+            </p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature qr-feature">
+              <span class="feature-label"
+                ><svg class="icon icon-xs"><use href="#i-qr" /></svg>Antes de pagar</span
+              >
+              <h2>Un QR puede ocultar<br />más de lo que ves.</h2>
+              <p>Revisa su contenido y detecta señales de riesgo antes de confirmar un pago.</p>
+              <a class="btn" href="#qr"
+                >Verificar un QR<svg class="icon"><use href="#i-arrow" /></svg
+              ></a>
+              <svg class="qr-art" viewBox="0 0 160 160" aria-label="Ilustración de revisión de un código QR">
+                <g fill="none" stroke="currentColor" opacity=".45" stroke-width="2">
+                  <path d="M4 37V4h33M123 4h33v33M156 123v33h-33M37 156H4v-33" />
+                </g>
+                <g fill="currentColor" opacity=".65">
+                  <path
+                    d="M25 25h35v35H25Zm7 7v21h21V32ZM100 25h35v35h-35Zm7 7v21h21V32ZM25 100h35v35H25Zm7 7v21h21v-21Z"
+                    fill-rule="evenodd"
+                  />
+                  <path
+                    d="M38 38h9v9h-9zM113 38h9v9h-9zM38 113h9v9h-9zM70 25h9v15h-9zM79 48h9v20h-9zM25 71h12v9H25zM46 70h20v9H46zM34 82h9v9h-9zM65 96h9v20h-9zM74 123h16v12H74zM112 114h9v9h-9zM123 98h12v9h-12zM127 123h8v12h-8zM104 74h31v8h-31zM93 26h7v8h-7z"
+                  />
+                </g>
+                <path d="M80 72 57 81v19c0 14 23 26 23 26s23-12 23-26V81Z" fill="var(--mint)" stroke="currentColor" stroke-width="2" />
+                <path d="m70 97 7 7 13-16" fill="none" stroke="currentColor" stroke-width="3" />
+                <path d="M13 80h134" stroke="var(--mint-line)" stroke-width="2" opacity=".65" />
+              </svg>
+            </article>
+            <article class="feature quiz-feature">
+              <span class="feature-label">Ponte a prueba · 8 escenarios</span>
+              <h2>¿Reconocerías<br />una estafa?</h2>
+              <p>No todas son tan obvias. Practica con situaciones que podrían llegar a tu celular.</p>
+              <a class="btn btn-outline" href="#test"
+                >Empezar el test<svg class="icon"><use href="#i-arrow" /></svg></a
+              ><svg class="icon quiz-art"><use href="#i-quiz" /></svg>
+            </article>
+          </div>
+          <div class="facts">
+            <div class="fact">
+              <div class="icon-tile">
+                <svg class="icon"><use href="#i-quiz" /></svg>
+              </div>
+              <div><strong>8 situaciones reales</strong><span>Aprende a reconocerlas</span></div>
+            </div>
+            <div class="fact">
+              <div class="icon-tile amber">
+                <svg class="icon"><use href="#i-alert" /></svg>
+              </div>
+              <div><strong>9 tipos de fraude</strong><span>Conoce sus señales de alerta</span></div>
+            </div>
+            <div class="fact">
+              <div class="icon-tile blue">
+                <svg class="icon"><use href="#i-lock" /></svg>
+              </div>
+              <div><strong>100% en tu dispositivo</strong><span>Sin guardar ni enviar tus datos</span></div>
+            </div>
+          </div>
+          <div class="section-heading">
+            <h2>Conoce el riesgo para evitarlo</h2>
+            <a class="text-link" href="#fraudes"
+              >Ver todos los fraudes<svg class="icon"><use href="#i-arrow" /></svg
+            ></a>
+          </div>
+          <div class="fraud-grid" id="home-frauds"></div>
+        </section>
+        <section id="qr" class="page" hidden aria-labelledby="title-qr">
+          <div class="page-heading">
+            <div class="eyebrow">Una pausa puede protegerte</div>
+            <h1 id="title-qr">Verificador de QR</h1>
+            <p class="intro">Una revisión orientativa del contenido. No es una garantía de seguridad ni valida pagos bancarios.</p>
+          </div>
+          <div class="columns">
+            <div class="panel">
+              <h2>Revisa antes de pagar</h2>
+              <div class="upload-zone">
+                <svg class="icon"><use href="#i-qr" /></svg>
+                <p>Escanea un código o selecciona una imagen.<br />La imagen nunca sale de tu dispositivo.</p>
+                <div class="button-row center">
+                  <button class="btn" id="camera-start">
+                    <svg class="icon"><use href="#i-camera" /></svg>Usar cámara</button
+                  ><button class="btn btn-outline" id="upload-button">
+                    <svg class="icon"><use href="#i-upload" /></svg>Subir imagen
+                  </button>
+                </div>
+                <input type="file" id="qr-file" accept="image/*" hidden /><video id="camera-video" autoplay playsinline muted hidden></video
+                ><button class="btn btn-outline" id="camera-stop" hidden>Detener cámara</button>
+              </div>
+              <p class="status-text" id="qr-status" role="status"></p>
+              <form id="qr-form">
+                <div class="field">
+                  <label for="qr-content">Contenido del QR (solo ejemplos o información pública)</label
+                  ><textarea
+                    id="qr-content"
+                    placeholder="https://ejemplo.com/pago?amount=100&amp;recipient=COMERCIO-DEMO"
+                    required
+                  ></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="expected-amount">Monto esperado, Bs (opcional)</label
+                    ><input id="expected-amount" type="number" min="0" step="0.01" placeholder="100.00" />
+                  </div>
+                  <div class="field">
+                    <label for="expected-recipient">Receptor ficticio esperado (opcional)</label
+                    ><input id="expected-recipient" maxlength="100" placeholder="COMERCIO-DEMO" />
+                  </div>
+                </div>
+                <div class="button-row">
+                  <button class="btn" type="submit">
+                    <svg class="icon"><use href="#i-shield" /></svg>Analizar contenido</button
+                  ><button class="btn btn-outline" type="button" id="qr-example">Probar un ejemplo</button>
+                </div>
+              </form>
+              <div id="qr-result" aria-live="polite"></div>
+            </div>
+            <div>
+              <div class="panel">
+                <h2>Comprueba también en persona</h2>
+                <label class="check"><input type="checkbox" />El nombre del receptor coincide en mi app de pago.</label
+                ><label class="check"><input type="checkbox" />El monto y la moneda son los que acordé.</label
+                ><label class="check"><input type="checkbox" />El QR no es una calcomanía pegada encima de otro.</label
+                ><label class="check"><input type="checkbox" />Confirmé con el comercio usando un contacto conocido.</label>
+                <div class="notice warning">Nunca escribas tu frase semilla ni códigos de verificación para «validar» un QR.</div>
+              </div>
+              <div class="section-band">
+                <h3>Cómo leer el semáforo</h3>
+                <p>
+                  <span class="risk low"><span class="dot"></span>Bajo</span>
+                  <span class="subtle">Sin señales detectadas; no significa seguro.</span>
+                </p>
+                <p>
+                  <span class="risk medium"><span class="dot"></span>Medio</span>
+                  <span class="subtle">Faltan datos o hay señales que revisar.</span>
+                </p>
+                <p>
+                  <span class="risk high"><span class="dot"></span>Alto</span>
+                  <span class="subtle">Señales graves: no continúes sin verificar.</span>
+                </p>
+                <p class="subtle">
+                  No abrimos enlaces ni consultamos reputación en internet. Un QR bancario propietario puede no ser interpretable.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="test" class="page" hidden aria-labelledby="title-test">
+          <div class="page-heading">
+            <div class="eyebrow">Entrena tu criterio</div>
+            <h1 id="title-test">Detecta la estafa</h1>
+            <p class="intro">Ocho situaciones basadas en modalidades de fraude. Decide qué harías, sin arriesgar dinero.</p>
+          </div>
+          <div class="quiz-wrap panel" id="quiz"></div>
+        </section>
+        <section id="fraudes" class="page" hidden aria-labelledby="title-fraudes">
+          <div class="page-heading">
+            <div class="eyebrow">Reconoce las señales</div>
+            <h1 id="title-fraudes">Tipos de fraude</h1>
+            <p class="intro">Las historias cambian, pero las señales de alerta suelen repetirse.</p>
+          </div>
+          <div class="fraud-grid all-frauds" id="all-frauds"></div>
+          <div class="section-band">
+            <h2>Si aparece una de estas señales, detente.</h2>
+            <div class="signals" id="signals"></div>
+            <a href="https://www.asfi.gob.bo/" class="text-link" target="_blank" rel="noopener noreferrer"
+              >Consulta autorizaciones y materiales oficiales de la ASFI<svg class="icon"><use href="#i-arrow" /></svg
+            ></a>
+            <p class="subtle">
+              No asumas que una plataforma cripto está autorizada por la ASFI. Comprueba cada entidad en fuentes oficiales.
+            </p>
+          </div>
+        </section>
+        <section id="aml" class="page" hidden aria-labelledby="title-aml">
+          <div class="page-heading heading-row">
+            <div>
+              <div class="eyebrow">Laboratorio · Datos ficticios</div>
+              <h1 id="title-aml">Control antilavado</h1>
+              <p class="intro">Alertas educativas basadas en reglas. Un puntaje no prueba un delito.</p>
+            </div>
+            <span class="risk medium">SIMULACIÓN · SIN BANCOS REALES</span>
+          </div>
+          <div class="section-heading">
+            <h2>Alertas de ejemplo</h2>
+            <span class="subtle">5 operaciones ficticias · Bs</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Operación / cuenta ficticia</th>
+                  <th>Monto</th>
+                  <th>Riesgo</th>
+                  <th>Reglas activadas</th>
+                  <th>Revisión manual</th>
+                </tr>
+              </thead>
+              <tbody id="alert-table"></tbody>
+            </table>
+          </div>
+          <p class="subtle">Las decisiones solo viven en esta sesión; no se guardan ni se envían.</p>
+          <div class="section-heading">
+            <h2>Prueba una transacción</h2>
+            <span class="risk low">SIMULACIÓN</span>
+          </div>
+          <div class="columns">
+            <div class="panel">
+              <form id="aml-form">
+                <div class="form-row">
+                  <div class="field">
+                    <label for="amount">Monto ficticio, Bs</label
+                    ><input type="number" id="amount" min="0.01" max="100000000" step="0.01" value="9900" required />
+                  </div>
+                  <div class="field">
+                    <label for="operations">Operaciones en las últimas 24 h</label
+                    ><input type="number" id="operations" min="1" max="10000" step="1" value="12" required />
+                  </div>
+                  <div class="field">
+                    <label for="account-age">Antigüedad de la cuenta (días)</label
+                    ><input type="number" id="account-age" min="0" max="36500" step="1" value="5" required />
+                  </div>
+                  <div class="field">
+                    <label for="exit-minutes">Tiempo hasta la salida (minutos)</label
+                    ><input type="number" id="exit-minutes" min="0" max="1000000" step="1" value="30" required />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="destination">Destino ficticio</label
+                  ><select id="destination">
+                    <option value="normal">Comercio no marcado</option>
+                    <option value="crypto">Destino cripto</option>
+                    <option value="flagged">Comercio marcado</option>
+                  </select>
+                </div>
+                <label class="check"><input type="checkbox" id="repeated" checked />Hay operaciones repetidas con montos similares.</label
+                ><button class="btn" type="submit">
+                  <svg class="icon"><use href="#i-chart" /></svg>Calcular riesgo
+                </button>
+              </form>
+              <div id="aml-result" aria-live="polite"></div>
+            </div>
+            <div class="section-band band-flush">
+              <h2>Reglas del laboratorio</h2>
+              <ul class="rule-list">
+                <li><strong>Fraccionamiento</strong>Operaciones repetidas entre 90% y menos de 100% del umbral ficticio de Bs 10.000.</li>
+                <li><strong>Pitufeo</strong>10 o más operaciones en 24 h con montos de hasta Bs 2.000.</li>
+                <li><strong>Paso rápido</strong>El dinero entra y sale en menos de 60 minutos.</li>
+                <li><strong>Cuenta nueva y monto alto</strong>Menos de 30 días y un monto de Bs 5.000 o más.</li>
+                <li><strong>Destino marcado</strong>Destino cripto o comercio marcado en la simulación.</li>
+              </ul>
+              <div class="formula">Riesgo = 100 / (1 + e<sup>−z</sup>)</div>
+              <p class="subtle">z = −3 + suma de pesos. Umbrales y pesos pedagógicos, no criterios regulatorios de la ASFI.</p>
+            </div>
+          </div>
+        </section>
+        <section id="guia" class="page" hidden aria-labelledby="title-guia">
+          <div class="page-heading">
+            <div class="eyebrow">Hábitos que te protegen</div>
+            <h1 id="title-guia">Guía de seguridad y P2P</h1>
+            <p class="intro">Tu mejor defensa es verificar por tu cuenta, incluso cuando alguien parece confiable.</p>
+          </div>
+          <div class="guide-grid">
+            <article class="panel">
+              <span class="icon-tile"
+                ><svg class="icon"><use href="#i-lock" /></svg
+              ></span>
+              <h2 class="mt-18">Protege tus accesos</h2>
+              <ol class="steps">
+                <li>
+                  <div>
+                    <h3>Activa la doble verificación</h3>
+                    <p>Prefiere una app autenticadora o una llave de seguridad. Nunca compartas códigos, ni con supuesto soporte.</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Tu frase semilla, fuera de línea</h3>
+                    <p>Consérvala en un lugar físico seguro. No la fotografíes, no la subas a la nube y no la ingreses aquí.</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Comprueba dirección y red</h3>
+                    <p>Revisa toda la dirección de destino y que la red coincida. Un envío a la red equivocada puede ser irreversible.</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Haz una prueba pequeña</h3>
+                    <p>Antes de un envío mayor, verifica que una transferencia de prueba llegue al destino correcto.</p>
+                  </div>
+                </li>
+              </ol>
+            </article>
+            <article class="panel">
+              <span class="icon-tile blue"
+                ><svg class="icon"><use href="#i-exchange" /></svg
+              ></span>
+              <h2 class="mt-18">Al intercambiar P2P</h2>
+              <ol class="steps">
+                <li>
+                  <div>
+                    <h3>Confirma el dinero en tu propia cuenta</h3>
+                    <p>
+                      Libera USDT solo cuando abras tu banco por tu cuenta y el pago esté disponible. Un comprobante, un SMS o un video no
+                      bastan.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>No aceptes pagos de terceros</h3>
+                    <p>
+                      El titular que paga debe coincidir con el comprador verificado. Si no coincide, detén la operación y consulta a la
+                      plataforma.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>No salgas de la plataforma</h3>
+                    <p>
+                      Conserva la conversación y usa el sistema de garantía y apelación. No canceles una orden ya pagada por presión de otra
+                      persona.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Desconfía de la urgencia</h3>
+                    <p>No instales apps de control remoto ni permitas que otra persona vea tus códigos o pantalla bancaria.</p>
+                  </div>
+                </li>
+              </ol>
+            </article>
+          </div>
+          <div class="notice warning">
+            Las operaciones con criptoactivos implican riesgos de precio, contraparte y pérdida irreversible. Esta guía no es asesoramiento
+            financiero.
+          </div>
+        </section>
+        <section id="victima" class="page" hidden aria-labelledby="title-victima">
+          <div class="page-heading">
+            <div class="eyebrow">No estás solo. Actúa con calma.</div>
+            <h1 id="title-victima">¿Qué hago si fui víctima?</h1>
+            <p class="intro">Actuar rápido puede limitar el daño. No pagues a alguien que prometa «recuperar» tus fondos.</p>
+          </div>
+          <div class="columns">
+            <div>
+              <ol class="steps">
+                <li>
+                  <div>
+                    <h3>Detén el contacto y no envíes más dinero</h3>
+                    <p>No pagues comisiones, impuestos ni desbloqueos exigidos por el estafador. No borres aún la conversación.</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Conserva la evidencia</h3>
+                    <p>
+                      Guarda chats, enlaces, fechas, comprobantes, identificadores de transacción y capturas. No publiques tus datos
+                      personales; entrégalos solo por canales oficiales.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Avisa a tu plataforma o banco</h3>
+                    <p>
+                      Abre la app o escribe la dirección oficial tú mismo. Solicita bloqueo de accesos comprometidos, revisión del pago y
+                      conservación de registros.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Protege tus cuentas desde un dispositivo seguro</h3>
+                    <p>
+                      Cambia las contraseñas afectadas, cierra sesiones y revisa la doble verificación. Si hubo SIM swap, contacta a tu
+                      operadora. Una frase semilla expuesta exige una billetera nueva y segura.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Denuncia ante las autoridades</h3>
+                    <p>
+                      En Bolivia, acude a la Policía/FELCC o al Ministerio Público y presenta la evidencia. La ASFI ofrece orientación
+                      financiera; no sustituye una denuncia penal.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <div>
+              <div class="panel">
+                <span class="icon-tile blue"
+                  ><svg class="icon"><use href="#i-help" /></svg
+                ></span>
+                <h2 class="mt-18">Fuentes oficiales de Bolivia</h2>
+                <p class="subtle">Verifica siempre el dominio y los canales de atención publicados por cada institución.</p>
+                <div class="button-row">
+                  <a class="btn btn-outline" href="https://www.asfi.gob.bo/" target="_blank" rel="noopener noreferrer"
+                    >ASFI · materiales y orientación<svg class="icon"><use href="#i-arrow" /></svg></a
+                  ><a class="btn btn-outline" href="https://www.fiscalia.gob.bo/" target="_blank" rel="noopener noreferrer"
+                    >Ministerio Público<svg class="icon"><use href="#i-arrow" /></svg
+                  ></a>
+                </div>
+              </div>
+              <div class="notice danger">
+                <strong>Cuidado con una segunda estafa.</strong><br />Un supuesto recuperador puede pedirte más dinero o tu frase semilla.
+                Nadie puede garantizar recuperar criptoactivos.
+              </div>
+              <p class="subtle">ScanFace no recibe denuncias, no se conecta a bancos reales y no reemplaza a las autoridades.</p>
+            </div>
+          </div>
+        </section>
+        <footer class="footer">
+          <span>ScanFace FICCT · Ecuaciones Diferenciales · UAGRM</span
+          ><span>Educación, no asesoramiento financiero. <a href="#victima">Ayuda y fuentes oficiales ↗</a></span>
+        </footer>
+        <div class="standalone-footer">
+          <details>
+            <summary>Sobre el código y la simulación</summary>
+            <p>
+              Es una página estática: HTML, CSS y JavaScript sin backend, sin almacenamiento y sin analítica. Las reglas viven en
+              <code>assets/js/risk-engine.js</code> y la interfaz en <code>assets/js/app.js</code>.
+            </p>
+            <p>
+              Para agregar reglas AML, edita <code>AML_CONFIG.rules</code> con una clave, etiqueta, peso y función
+              <code>test(transaction)</code>. Para agregar escenarios, incorpora un objeto a <code>SCENARIOS</code> con contexto, texto,
+              <code>safe</code> (true/false) y explicación.
+            </p>
+            <p>
+              El lector de imágenes usa jsQR 1.4.0, incluido en el repositorio, y funciona sin conexión. La cámara requiere permiso y una
+              página servida por HTTPS (como GitHub Pages) o localhost; si no está disponible, sube una imagen.
+            </p>
+          </details>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

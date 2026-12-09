@@ -1,37 +1,55 @@
-# ScanFace
-ScanFace | Plataforma web de ciberseguridad orientada al análisis de códigos QR, la identificación de enlaces potencialmente maliciosos y la prevención de fraudes digitales.
-# 🛡️ ScanFace
+# ScanFace FICCT
 
-**Tu dinero, más seguro.**
+Página educativa sobre criptoactivos y riesgos de fraude digital, hecha para estudiantes de la FICCT · UAGRM (Bolivia).
 
-ScanFace es un proyecto tecnológico desarrollado con el propósito de fortalecer la seguridad digital y prevenir fraudes relacionados con el uso de códigos QR y enlaces maliciosos.
+**Todo se procesa en el navegador**: no hay backend, almacenamiento, analítica ni conexión a bancos.
 
-## Objetivos
+## Qué incluye
 
-- Identificar potenciales amenazas digitales.
-- Prevenir estafas mediante códigos QR fraudulentos.
-- Promover la educación en ciberseguridad.
-- Contribuir a la protección de las transacciones digitales.
+- **Verificador de QR**: revisa el contenido de un QR (cámara o imagen) con reglas locales.
+- **Detecta la estafa**: test de 8 escenarios con explicación.
+- **Tipos de fraude**: 9 modalidades y sus señales de alerta.
+- **Control antilavado (simulación)**: reglas educativas con datos ficticios.
+- **Guía de seguridad** y **¿Fuiste víctima?** con fuentes oficiales de Bolivia.
 
-## Funcionalidades previstas
+## Estructura
 
-- Escaneo y análisis de códigos QR.
-- Evaluación de enlaces sospechosos.
-- Alertas sobre posibles riesgos de seguridad.
-- Información preventiva sobre fraudes digitales.
+```
+index.html
+assets/
+  favicon.svg
+  css/styles.css
+  js/risk-engine.js      # reglas AML, análisis de QR, fraudes y escenarios
+  js/app.js              # interfaz e interacciones
+  js/vendor/jsQR.js      # lector de QR (jsQR 1.4.0, Apache-2.0)
+```
 
-## Tecnologías
+## Ver la página en tu computadora
 
-- HTML5
-- CSS3
-- JavaScript
-- Git y GitHub
-- GitHub Pages
+```bash
+python3 -m http.server 8000
+```
 
-## Estado del proyecto
+Abre <http://localhost:8000>. La cámara solo funciona en `localhost` o en HTTPS.
 
-🚧 Actualmente en desarrollo y mejora continua.
+## Publicar en GitHub Pages
 
-## Contexto académico
+1. Sube estos archivos a la raíz del repositorio.
+2. En el repositorio: **Settings → Pages**.
+3. En **Build and deployment**, elige **Deploy from a branch**, rama `main` y carpeta `/ (root)`.
+4. Espera un minuto: la página queda en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
 
-Proyecto desarrollado por estudiantes de Ingeniería en Redes y Telecomunicaciones de la Universidad Autónoma Gabriel René Moreno (UAGRM), Santa Cruz, Bolivia.
+## Personalizar
+
+- Reglas AML: edita `AML_CONFIG.rules` en `assets/js/risk-engine.js`.
+- Escenarios del test: agrega objetos a `SCENARIOS` en el mismo archivo.
+- Colores: variables CSS en `:root` de `assets/css/styles.css`.
+
+## Aviso
+
+Material educativo. No es asesoramiento financiero ni legal, y ningún puntaje prueba un delito.
+
+## Licencias
+
+El código de ScanFace: agrega aquí la licencia que elija tu equipo.
+jsQR (`assets/js/vendor/`, https://github.com/cozmo/jsQR) usa licencia Apache-2.0 (ver `LICENSE-jsQR.txt`).
